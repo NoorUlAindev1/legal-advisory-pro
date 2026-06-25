@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Advisory Pro</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Lora:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Left Sidebar Navigation -->
+    <nav class="sidebar" id="mainSidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-balance-scale"></i>
+                <div class="logo-text">
+                    <span class="logo-title">Legal Advisory</span>
+                    <span class="logo-subtitle">Pro System</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar"><i class="fas fa-user-shield"></i></div>
+            <div class="user-info">
+                <div class="user-name">Admin Panel</div>
+                <div class="user-role">System Administrator</div>
+            </div>
+        </div>
+
+        <div class="sidebar-section-label">MAIN MENU</div>
+        <ul class="sidebar-menu">
+            <li class="menu-item active" data-page="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+                <div class="menu-badge" id="badge-dashboard"></div>
+            </li>
+            <li class="menu-item" data-page="attorneys">
+                <i class="fas fa-user-tie"></i>
+                <span>Attorneys</span>
+            </li>
+            <li class="menu-item" data-page="clients">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </li>
+            <li class="menu-item" data-page="appointments">
+                <i class="fas fa-calendar-check"></i>
+                <span>Appointments</span>
+            </li>
+            <li class="menu-item" data-page="cases">
+                <i class="fas fa-briefcase"></i>
+                <span>Case Management</span>
+            </li>
+        </ul>
+
+        <div class="sidebar-section-label">FINANCE</div>
+        <ul class="sidebar-menu">
+            <li class="menu-item" data-page="billing">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Billing & Invoices</span>
+            </li>
+        </ul>
+
+        <div class="sidebar-section-label">INFORMATION</div>
+        <ul class="sidebar-menu">
+            <li class="menu-item" data-page="calendar">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Calendar</span>
+            </li>
+            <li class="menu-item" data-page="about">
+                <i class="fas fa-info-circle"></i>
+                <span>About Us</span>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-text">
+                <i class="fas fa-shield-alt"></i> Secure Legal Platform v2.0
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+        <!-- ==================== DASHBOARD PAGE ==================== -->
+        <section id="dashboard-page" class="content-page active">
+            <div class="page-topbar">
+                <div class="topbar-title">
+                    <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+                    <p>Welcome back! Here's what's happening today.</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="current-date" id="currentDate"></div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card" style="--card-color: #B1275D;">
+                    <div class="stat-icon"><i class="fas fa-user-tie"></i></div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="stat-attorneys">0</div>
+                        <div class="stat-label">Total Attorneys</div>
+                        <div class="stat-sub" id="stat-attorneys-sub">Loading...</div>
+                    </div>
+                </div>
+                <div class="stat-card" style="--card-color: #2196F3;">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="stat-clients">0</div>
+                        <div class="stat-label">Total Clients</div>
+                        <div class="stat-sub" id="stat-clients-sub">Loading...</div>
+                    </div>
+                </div>
+                <div class="stat-card" style="--card-color: #4CAF50;">
+                    <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="stat-cases">0</div>
+                        <div class="stat-label">Active Cases</div>
+                        <div class="stat-sub" id="stat-cases-sub">Loading...</div>
+                    </div>
+                </div>
+                <div class="stat-card" style="--card-color: #FF9800;">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="stat-appointments">0</div>
+                        <div class="stat-label">Appointments</div>
+                        <div class="stat-sub" id="stat-appointments-sub">Loading...</div>
+                    </div>
+                </div>
+                <div class="stat-card" style="--card-color: #9C27B0;">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="stat-revenue">$0</div>
+                        <div class="stat-label">Total Revenue</div>
+                        <div class="stat-sub" id="stat-revenue-sub">Loading...</div>
+                    </div>
+                </div>
+                <div class="stat-card" style="--card-color: #F44336;">
+                    <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="stat-pending">0</div>
+                        <div class="stat-label">Pending Invoices</div>
+                        <div class="stat-sub" id="stat-pending-sub">Loading...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-row">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-pie"></i> Cases by Type</h3>
+                    </div>
+                    <div class="chart-body" style="height: 280px;">
+                        <canvas id="caseTypeChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-bar"></i> Case Status Overview</h3>
+                    </div>
+                    <div class="chart-body" style="height: 280px;">
+                        <canvas id="caseStatusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Row -->
+            <div class="dashboard-row">
+                <div class="dashboard-card">
+                    <div class="dash-card-header">
+                        <h3><i class="fas fa-calendar"></i> Today's Appointments</h3>
+                        <button class="btn-link" data-page="appointments">View All</button>
+                    </div>
+                    <div id="todayAppointments" class="activity-list">
+                        <div class="loading-mini"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="dash-card-header">
+                        <h3><i class="fas fa-briefcase"></i> Recent Cases</h3>
+                        <button class="btn-link" data-page="cases">View All</button>
+                    </div>
+                    <div id="recentCases" class="activity-list">
+                        <div class="loading-mini"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="dash-card-header">
+                        <h3><i class="fas fa-file-invoice-dollar"></i> Recent Invoices</h3>
+                        <button class="btn-link" data-page="billing">View All</button>
+                    </div>
+                    <div id="recentInvoices" class="activity-list">
+                        <div class="loading-mini"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ATTORNEYS PAGE ==================== -->
+        <section id="attorneys-page" class="content-page">
+            <!-- Hero Banner -->
+            <div class="hero-banner">
+                <div class="hero-overlay"></div>
+                <div class="hero-pattern"></div>
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h1 class="hero-title">Excellence in Legal Services</h1>
+                    <p class="hero-subtitle">Trusted advisors committed to protecting your rights and interests</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">20+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Cases Won</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Success Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-topbar">
+                <div class="topbar-title">
+                    <h1>Our Legal Team</h1>
+                    <p>Experienced professionals dedicated to your legal needs</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchAttorneys" placeholder="Search attorneys...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="attorneys-grid" id="attorneysGrid">
+                <div class="attorney-card add-card" id="addAttorneyCard">
+                    <div class="add-content">
+                        <i class="fas fa-plus"></i>
+                        <span>Add Attorney</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CLIENTS PAGE ==================== -->
+        <section id="clients-page" class="content-page">
+            <div class="page-topbar">
+                <div class="topbar-title">
+                    <h1><i class="fas fa-users"></i> Client Management</h1>
+                    <p>Manage all client information and relationships</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchClients" placeholder="Search clients...">
+                    </div>
+                    <button class="btn btn-primary" id="newClientBtn">
+                        <i class="fas fa-plus"></i> Add Client
+                    </button>
+                </div>
+            </div>
+
+            <!-- Client Stats Bar -->
+            <div class="mini-stats-bar">
+                <div class="mini-stat">
+                    <span class="mini-stat-val" id="clientStatTotal">0</span>
+                    <span class="mini-stat-label">Total Clients</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-stat-val" id="clientStatActive">0</span>
+                    <span class="mini-stat-label">Active</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-stat-val" id="clientStatProspect">0</span>
+                    <span class="mini-stat-label">Prospects</span>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all" data-target="clients">All</button>
+                <button class="filter-btn" data-filter="Active" data-target="clients">Active</button>
+                <button class="filter-btn" data-filter="Inactive" data-target="clients">Inactive</button>
+                <button class="filter-btn" data-filter="Prospect" data-target="clients">Prospect</button>
+            </div>
+
+            <div class="clients-table-container">
+                <table class="data-table" id="clientsTable">
+                    <thead>
+                        <tr>
+                            <th>Client Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>City</th>
+                            <th>Status</th>
+                            <th>Cases</th>
+                            <th>Total Billed</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientsTableBody">
+                        <tr><td colspan="8" class="table-loading"><i class="fas fa-spinner fa-spin"></i> Loading clients...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== APPOINTMENTS PAGE ==================== -->
+        <section id="appointments-page" class="content-page">
+            <div class="page-topbar">
+                <div class="topbar-title">
+                    <h1><i class="fas fa-calendar-check"></i> Appointments</h1>
+                    <p>Schedule and manage client consultations</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchAppointments" placeholder="Search appointments...">
+                    </div>
+                    <button class="btn btn-primary" id="newAppointmentBtn">
+                        <i class="fas fa-plus"></i> New Appointment
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all" data-target="appointments">All</button>
+                <button class="filter-btn" data-filter="Scheduled" data-target="appointments">Scheduled</button>
+                <button class="filter-btn" data-filter="Confirmed" data-target="appointments">Confirmed</button>
+                <button class="filter-btn" data-filter="Completed" data-target="appointments">Completed</button>
+                <button class="filter-btn" data-filter="Cancelled" data-target="appointments">Cancelled</button>
+            </div>
+
+            <div class="appointments-list" id="appointmentsList"></div>
+        </section>
+
+        <!-- ==================== CASES PAGE ==================== -->
+        <section id="cases-page" class="content-page">
+            <div class="page-topbar">
+                <div class="topbar-title">
+                    <h1><i class="fas fa-briefcase"></i> Case Management</h1>
+                    <p>Track and organize your legal cases</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchCases" placeholder="Search cases...">
+                    </div>
+                    <button class="btn btn-primary" id="newCaseBtn">
+                        <i class="fas fa-plus"></i> New Case
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all" data-target="cases">All Cases</button>
+                <button class="filter-btn" data-filter="Open" data-target="cases">Open</button>
+                <button class="filter-btn" data-filter="In Progress" data-target="cases">In Progress</button>
+                <button class="filter-btn" data-filter="Pending" data-target="cases">Pending</button>
+                <button class="filter-btn" data-filter="Closed" data-target="cases">Closed</button>
+                <button class="filter-btn" data-filter="Won" data-target="cases">Won</button>
+            </div>
+
+            <div class="cases-grid" id="casesGrid"></div>
+        </section>
+
+        <!-- ==================== BILLING PAGE ==================== -->
+        <section id="billing-page" class="content-page">
+            <div class="page-topbar">
+                <div class="topbar-title">
+                    <h1><i class="fas fa-file-invoice-dollar"></i> Billing & Invoices</h1>
+                    <p>Manage invoices, track payments and revenue</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInvoices" placeholder="Search invoices...">
+                    </div>
+                    <button class="btn btn-primary" id="newInvoiceBtn">
+                        <i class="fas fa-plus"></i> New Invoice
+                    </button>
+                </div>
+            </div>
+
+            <!-- Billing Stats -->
+            <div class="billing-stats">
+                <div class="billing-stat-card">
+                    <div class="billing-stat-icon" style="background: rgba(76,175,80,0.1); color: #4CAF50;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <div class="billing-stat-val" id="billingPaid">$0</div>
+                        <div class="billing-stat-label">Total Paid</div>
+                    </div>
+                </div>
+                <div class="billing-stat-card">
+                    <div class="billing-stat-icon" style="background: rgba(255,152,0,0.1); color: #FF9800;">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <div class="billing-stat-val" id="billingPending">$0</div>
+                        <div class="billing-stat-label">Pending</div>
+                    </div>
+                </div>
+                <div class="billing-stat-card">
+                    <div class="billing-stat-icon" style="background: rgba(244,67,54,0.1); color: #F44336;">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div>
+                        <div class="billing-stat-val" id="billingOverdue">$0</div>
+                        <div class="billing-stat-label">Overdue</div>
+                    </div>
+                </div>
+                <div class="billing-stat-card">
+                    <div class="billing-stat-icon" style="background: rgba(177,39,93,0.1); color: #B1275D;">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div>
+                        <div class="billing-stat-val" id="billingTotal">$0</div>
+                        <div class="billing-stat-label">Total Invoiced</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all" data-target="invoices">All</button>
+                <button class="filter-btn" data-filter="Draft" data-target="invoices">Draft</button>
+                <button class="filter-btn" data-filter="Sent" data-target="invoices">Sent</button>
+                <button class="filter-btn" data-filter="Paid" data-target="invoices">Paid</button>
+                <button class="filter-btn" data-filter="Overdue" data-target="invoices">Overdue</button>
+            </div>
+
+            <div class="invoices-table-container">
+                <table class="data-table" id="invoicesTable">
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Client</th>
+                            <th>Case</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Due Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoicesTableBody">
+                        <tr><td colspan="7" class="table-loading"><i class="fas fa-spinner fa-spin"></i> Loading invoices...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== CALENDAR PAGE ==================== -->
+        <section id="calendar-page" class="content-page">
+            <div class="page-topbar">
+                <div class="topbar-title">
+                    <h1><i class="fas fa-calendar-alt"></i> Calendar</h1>
+                    <p>View all appointments and court dates</p>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn btn-secondary" id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                    <h2 id="calendarMonthYear" style="margin: 0; font-size: 20px;"></h2>
+                    <button class="btn btn-secondary" id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="calendar-container">
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+            <div class="calendar-legend">
+                <span class="legend-item"><span class="legend-dot" style="background:#B1275D;"></span> Appointment</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#2196F3;"></span> Court Date</span>
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT PAGE ==================== -->
+        <section id="about-page" class="content-page">
+            <div class="about-hero">
+                <div class="about-hero-overlay"></div>
+                <div class="about-hero-content">
+                    <h1>Committed to Justice</h1>
+                    <p>Building lasting relationships through trust, expertise, and unwavering dedication</p>
+                </div>
+            </div>
+
+            <div class="page-header">
+                <h1>Why Choose Us</h1>
+                <p>Our values and commitment to excellence set us apart</p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-card">
+                    <i class="fas fa-award about-icon"></i>
+                    <h3>Excellence in Legal Services</h3>
+                    <p>With over 20 years of combined experience, our team of dedicated attorneys provides comprehensive legal services across multiple practice areas.</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-handshake about-icon"></i>
+                    <h3>Client-Centered Approach</h3>
+                    <p>We prioritize understanding your unique situation and providing personalized legal strategies tailored to your specific needs.</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-shield-alt about-icon"></i>
+                    <h3>Trust & Integrity</h3>
+                    <p>Our commitment to ethical practice and transparent communication ensures you're always informed and empowered throughout your legal journey.</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-chart-line about-icon"></i>
+                    <h3>Proven Track Record</h3>
+                    <p>500+ cases successfully resolved, 98% client satisfaction rate, and over $50M in settlements secured for our clients.</p>
+                </div>
+                <div class="about-card full-width">
+                    <h3>Practice Areas</h3>
+                    <div class="practice-areas">
+                        <span class="practice-tag">Corporate Law</span>
+                        <span class="practice-tag">Family Law</span>
+                        <span class="practice-tag">Criminal Defense</span>
+                        <span class="practice-tag">Real Estate Law</span>
+                        <span class="practice-tag">Estate Planning</span>
+                        <span class="practice-tag">Personal Injury</span>
+                        <span class="practice-tag">Employment Law</span>
+                        <span class="practice-tag">Intellectual Property</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Contact Section -->
+            <div class="contact-section">
+                <h2 class="section-title">Contact Our Firm</h2>
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>Office Address</h4>
+                        <p>123 Legal Boulevard, Suite 500<br>New York, NY 10001</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-phone"></i>
+                        <h4>Phone</h4>
+                        <p>+1 (555) 000-1234<br>Mon-Fri 9AM - 6PM</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email</h4>
+                        <p>contact@legaladvisory.com<br>info@legaladvisory.com</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-fax"></i>
+                        <h4>Fax</h4>
+                        <p>+1 (555) 000-5678<br>Available 24/7</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== TOAST NOTIFICATIONS ==================== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ==================== ATTORNEY MODAL ==================== -->
+    <div class="modal" id="attorneyModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2 id="modalTitle"><i class="fas fa-user-tie"></i> Add Attorney</h2>
+                <button class="close-btn" id="closeModal"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="attorneyForm">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="attorneyName">Full Name *</label>
+                        <input type="text" id="attorneyName" placeholder="e.g., Sarah Mitchell" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="attorneyTitle">Specialization *</label>
+                        <input type="text" id="attorneyTitle" placeholder="e.g., Corporate Law Attorney" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="attorneyEmail">Email *</label>
+                        <input type="email" id="attorneyEmail" placeholder="attorney@firm.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="attorneyPhone">Phone *</label>
+                        <input type="tel" id="attorneyPhone" placeholder="+1 (555) 000-0000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="attorneyExperience">Years of Experience *</label>
+                        <input type="number" id="attorneyExperience" min="0" max="60" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="attorneyHourlyRate">Hourly Rate ($)</label>
+                        <input type="number" id="attorneyHourlyRate" min="0" placeholder="350">
+                    </div>
+                    <div class="form-group">
+                        <label for="attorneyStatus">Status</label>
+                        <select id="attorneyStatus">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="On Leave">On Leave</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="attorneyCasesWon">Cases Won</label>
+                        <input type="number" id="attorneyCasesWon" min="0" placeholder="0">
+                    </div>
+                    <div class="form-group full-span">
+                        <label for="attorneyBio">Biography</label>
+                        <textarea id="attorneyBio" rows="3" placeholder="Brief professional background..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Attorney</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== CLIENT MODAL ==================== -->
+    <div class="modal" id="clientModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2 id="clientModalTitle"><i class="fas fa-user-plus"></i> Add Client</h2>
+                <button class="close-btn" id="closeClientModal"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="clientForm">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="clientFormName">Full Name *</label>
+                        <input type="text" id="clientFormName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientFormEmail">Email *</label>
+                        <input type="email" id="clientFormEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientFormPhone">Phone *</label>
+                        <input type="tel" id="clientFormPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientFormCity">City</label>
+                        <input type="text" id="clientFormCity">
+                    </div>
+                    <div class="form-group">
+                        <label for="clientFormStatus">Status</label>
+                        <select id="clientFormStatus">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="Prospect">Prospect</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientFormAttorney">Assigned Attorney</label>
+                        <select id="clientFormAttorney">
+                            <option value="">Select attorney...</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-span">
+                        <label for="clientFormAddress">Address</label>
+                        <input type="text" id="clientFormAddress" placeholder="Full address">
+                    </div>
+                    <div class="form-group full-span">
+                        <label for="clientFormNotes">Notes</label>
+                        <textarea id="clientFormNotes" rows="3" placeholder="Additional client information..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelClientBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Client</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== APPOINTMENT MODAL ==================== -->
+    <div class="modal" id="appointmentModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2 id="appointmentModalTitle"><i class="fas fa-calendar-plus"></i> Schedule Appointment</h2>
+                <button class="close-btn" id="closeAppointmentModal"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="appointmentForm">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="clientName">Client Name *</label>
+                        <input type="text" id="clientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientEmail">Client Email *</label>
+                        <input type="email" id="clientEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientPhone">Client Phone *</label>
+                        <input type="tel" id="clientPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentAttorney">Select Attorney *</label>
+                        <select id="appointmentAttorney" required>
+                            <option value="">Choose an attorney...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentDate">Date *</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentTime">Time *</label>
+                        <input type="time" id="appointmentTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentType">Consultation Type *</label>
+                        <select id="appointmentType" required>
+                            <option value="">Select type...</option>
+                            <option>Initial Consultation</option>
+                            <option>Follow-up</option>
+                            <option>Document Review</option>
+                            <option>Court Preparation</option>
+                            <option>Strategy Session</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentStatus">Status</label>
+                        <select id="appointmentStatus">
+                            <option value="Scheduled">Scheduled</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentFee">Fee ($)</label>
+                        <input type="number" id="appointmentFee" min="0" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentDuration">Duration (mins)</label>
+                        <input type="number" id="appointmentDuration" min="15" step="15" placeholder="60">
+                    </div>
+                    <div class="form-group full-span">
+                        <label for="appointmentNotes">Notes</label>
+                        <textarea id="appointmentNotes" rows="3" placeholder="Additional information..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelAppointmentBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Appointment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== CASE MODAL ==================== -->
+    <div class="modal" id="caseModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2 id="caseModalTitle"><i class="fas fa-briefcase"></i> New Case</h2>
+                <button class="close-btn" id="closeCaseModal"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="caseForm">
+                <div class="form-grid-2">
+                    <div class="form-group full-span">
+                        <label for="caseTitle">Case Title *</label>
+                        <input type="text" id="caseTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="caseClient">Client Name *</label>
+                        <input type="text" id="caseClient" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="caseAttorney">Assigned Attorney *</label>
+                        <select id="caseAttorney" required>
+                            <option value="">Choose an attorney...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="caseType">Case Type *</label>
+                        <select id="caseType" required>
+                            <option value="">Select type...</option>
+                            <option>Corporate</option>
+                            <option>Family</option>
+                            <option>Criminal</option>
+                            <option>Real Estate</option>
+                            <option>Estate Planning</option>
+                            <option>Personal Injury</option>
+                            <option>Employment</option>
+                            <option>Intellectual Property</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="caseStatus">Status *</label>
+                        <select id="caseStatus" required>
+                            <option value="Open">Open</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Closed">Closed</option>
+                            <option value="Won">Won</option>
+                            <option value="Lost">Lost</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="casePriority">Priority</label>
+                        <select id="casePriority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                            <option value="Urgent">Urgent</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="caseCourtDate">Court Date</label>
+                        <input type="date" id="caseCourtDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="caseFilingDate">Filing Date</label>
+                        <input type="date" id="caseFilingDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="caseEstimatedValue">Estimated Value ($)</label>
+                        <input type="number" id="caseEstimatedValue" min="0" placeholder="0">
+                    </div>
+                    <div class="form-group full-span">
+                        <label for="caseDescription">Description</label>
+                        <textarea id="caseDescription" rows="4" placeholder="Case details..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelCaseBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Create Case</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== INVOICE MODAL ==================== -->
+    <div class="modal" id="invoiceModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2 id="invoiceModalTitle"><i class="fas fa-file-invoice"></i> New Invoice</h2>
+                <button class="close-btn" id="closeInvoiceModal"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="invoiceForm">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="invoiceNumber">Invoice Number *</label>
+                        <input type="text" id="invoiceNumber" required placeholder="INV-2024-001">
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceClient">Client Name *</label>
+                        <input type="text" id="invoiceClient" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceCase">Case Title</label>
+                        <input type="text" id="invoiceCase" placeholder="Related case title">
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceAttorney">Attorney</label>
+                        <select id="invoiceAttorney">
+                            <option value="">Select attorney...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceHours">Hours Worked</label>
+                        <input type="number" id="invoiceHours" min="0" step="0.5" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceHourlyRate">Hourly Rate ($)</label>
+                        <input type="number" id="invoiceHourlyRate" min="0" placeholder="350">
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceAmount">Base Amount ($) *</label>
+                        <input type="number" id="invoiceAmount" min="0" required placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceTax">Tax (%)</label>
+                        <input type="number" id="invoiceTax" min="0" max="100" placeholder="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceIssueDate">Issue Date *</label>
+                        <input type="date" id="invoiceIssueDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceDueDate">Due Date *</label>
+                        <input type="date" id="invoiceDueDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceStatus">Status</label>
+                        <select id="invoiceStatus">
+                            <option value="Draft">Draft</option>
+                            <option value="Sent">Sent</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Overdue">Overdue</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-span">
+                        <label for="invoiceDescription">Description</label>
+                        <textarea id="invoiceDescription" rows="3" placeholder="Invoice details..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelInvoiceBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Invoice</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== VIEW MODAL ==================== -->
+    <div class="modal" id="viewModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2 id="viewModalTitle">Details</h2>
+                <button class="close-btn" id="closeViewModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="viewModalBody" style="padding: 24px;"></div>
+            <div class="modal-actions" style="padding: 16px 24px; border-top: 1px solid #E0E0E0;">
+                <button type="button" class="btn btn-secondary" id="closeViewModalBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
